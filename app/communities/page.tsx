@@ -170,6 +170,8 @@ export default async function Communities() {
 
                       height={300}
 
+                      unoptimized
+
                       className="
                         w-full
                         h-52
