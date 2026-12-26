@@ -1,26 +1,20 @@
+
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createActivityLog } from "@/lib/auth";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
-
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ slug: string }> }
 ) {
-
   try {
-
     const { slug } = await params;
-
-
 
     const session = await getServerSession(authOptions);
 
-
     if (!session?.user?.id) {
-
       return NextResponse.json(
         {
           error: "Unauthorized",
@@ -29,20 +23,14 @@ export async function POST(
           status: 401,
         }
       );
-
     }
 
-
-
+    // FIX: session.user.id is the Prisma User ID.
     const currentUser = await prisma.user.findUnique({
-
       where: {
-        discordId: session.user.id,
+        id: Number(session.user.id),
       },
-
     });
-
-
 
     if (
       !currentUser ||
@@ -52,7 +40,6 @@ export async function POST(
         currentUser.role !== "ADMIN"
       )
     ) {
-
       return NextResponse.json(
         {
           error: "No permission",
@@ -61,63 +48,51 @@ export async function POST(
           status: 403,
         }
       );
-
     }
-
-
 
     const body = await request.json();
 
-
-
     const staff =
-  Array.isArray(body.staff)
-    ? body.staff
-        .filter(
-          (member: {
-            name?: string;
-            role?: string;
-            image?: string;
-          }) =>
-            member &&
-            typeof member.name === "string" &&
-            member.name.trim()
-        )
-        .map(
-          (member: {
-            name?: string;
-            role?: string;
-            image?: string;
-          }) => ({
-            name: member.name!.trim(),
+      Array.isArray(body.staff)
+        ? body.staff
+            .filter(
+              (member: {
+                name?: string;
+                role?: string;
+                image?: string;
+              }) =>
+                member &&
+                typeof member.name === "string" &&
+                member.name.trim()
+            )
+            .map(
+              (member: {
+                name?: string;
+                role?: string;
+                image?: string;
+              }) => ({
+                name: member.name!.trim(),
 
-            role:
-              typeof member.role === "string"
-                ? member.role.trim()
-                : "",
+                role:
+                  typeof member.role === "string"
+                    ? member.role.trim()
+                    : "",
 
-            image:
-              typeof member.image === "string"
-                ? member.image.trim()
-                : "",
-          })
-        )
-    : [];
-
-
+                image:
+                  typeof member.image === "string"
+                    ? member.image.trim()
+                    : "",
+              })
+            )
+        : [];
 
     const oldCommunity = await prisma.community.findUnique({
-
       where: {
         slug,
       },
-
     });
 
-
-
     if (!oldCommunity) {
-
       return NextResponse.json(
         {
           error: "Community not found",
@@ -126,22 +101,14 @@ export async function POST(
           status: 404,
         }
       );
-
     }
 
-
-
     const community = await prisma.community.update({
-
       where: {
-
         slug,
-
       },
 
-
       data: {
-
         name: body.name,
 
         description: body.description,
@@ -151,12 +118,8 @@ export async function POST(
         roblox: body.roblox || null,
 
         staff,
-
       },
-
     });
-
-
 
     await createActivityLog({
       action: "EDIT_COMMUNITY",
@@ -165,35 +128,20 @@ export async function POST(
       userId: currentUser.id,
     });
 
-
-
     return NextResponse.json({
-
       success: true,
-
       community,
-
     });
-
-
-
   } catch (error) {
-
     console.error(error);
 
-
     return NextResponse.json(
-
       {
         error: "Update failed",
       },
-
       {
         status: 500,
       }
-
     );
-
   }
-
 }
