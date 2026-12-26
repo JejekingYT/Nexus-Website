@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -14,6 +15,8 @@ export default function EditCommunityForm({
   community: any;
 }) {
   const [name, setName] = useState(community.name ?? "");
+
+  const [image, setImage] = useState(community.image ?? "");
 
   const [description, setDescription] = useState(
     community.description ?? ""
@@ -80,6 +83,7 @@ export default function EditCommunityForm({
           },
           body: JSON.stringify({
             name,
+            image,
             description,
             discord,
             roblox,
@@ -150,6 +154,53 @@ export default function EditCommunityForm({
           />
         </div>
 
+        {/* COMMUNITY IMAGE */}
+
+        <div>
+          <label className="block text-sm text-gray-400 mb-2">
+            Community Image URL
+          </label>
+
+          <input
+            value={image}
+            onChange={(e) => setImage(e.target.value)}
+            placeholder="https://..."
+            className="
+              w-full
+              bg-white/5
+              border
+              border-white/10
+              rounded-xl
+              px-4
+              py-3
+              outline-none
+              focus:border-purple-500
+              transition
+            "
+          />
+
+          {image.trim() && (
+            <div className="mt-4">
+              <p className="text-sm text-gray-400 mb-2">
+                Image Preview
+              </p>
+
+              <img
+                src={image}
+                alt="Community preview"
+                className="
+                  w-32
+                  h-32
+                  object-cover
+                  rounded-2xl
+                  border
+                  border-white/10
+                  bg-white/5
+                "
+              />
+            </div>
+          )}
+        </div>
 
         {/* DESCRIPTION */}
 
@@ -180,7 +231,6 @@ export default function EditCommunityForm({
           />
         </div>
 
-
         {/* DISCORD */}
 
         <div>
@@ -208,7 +258,6 @@ export default function EditCommunityForm({
           />
         </div>
 
-
         {/* ROBLOX */}
 
         <div>
@@ -235,7 +284,6 @@ export default function EditCommunityForm({
             "
           />
         </div>
-
 
         {/* STAFF TEAM */}
 
@@ -274,11 +322,9 @@ export default function EditCommunityForm({
             </button>
           </div>
 
-
           <div className="space-y-4">
 
             {staff.length === 0 && (
-
               <div className="
                 border
                 border-dashed
@@ -290,12 +336,9 @@ export default function EditCommunityForm({
               ">
                 No staff members added yet.
               </div>
-
             )}
 
-
             {staff.map((member, index) => (
-
               <div
                 key={index}
                 className="
@@ -332,7 +375,6 @@ export default function EditCommunityForm({
                   </button>
                 </div>
 
-
                 <div>
                   <label className="
                     block
@@ -367,7 +409,6 @@ export default function EditCommunityForm({
                   />
                 </div>
 
-
                 <div>
                   <label className="
                     block
@@ -401,7 +442,6 @@ export default function EditCommunityForm({
                     "
                   />
                 </div>
-
 
                 <div>
                   <label className="
@@ -438,13 +478,10 @@ export default function EditCommunityForm({
                 </div>
 
               </div>
-
             ))}
 
           </div>
-
         </div>
-
 
         {/* SAVE */}
 

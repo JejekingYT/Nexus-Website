@@ -26,9 +26,22 @@ export async function POST(
     }
 
     // FIX: session.user.id is the Prisma User ID.
+    const userId = Number(session.user.id);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+      return NextResponse.json(
+        {
+          error: "Invalid user session",
+        },
+        {
+          status: 401,
+        }
+      );
+    }
+
     const currentUser = await prisma.user.findUnique({
       where: {
-        id: Number(session.user.id),
+        id: userId,
       },
     });
 
@@ -110,6 +123,9 @@ export async function POST(
 
       data: {
         name: body.name,
+
+        // Added: save the community picture.
+        image: body.image ?? oldCommunity.image,
 
         description: body.description,
 
