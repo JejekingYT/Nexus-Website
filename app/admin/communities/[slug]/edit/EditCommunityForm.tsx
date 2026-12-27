@@ -16,6 +16,8 @@ export default function EditCommunityForm({
 }) {
   const [name, setName] = useState(community.name ?? "");
 
+  const [type, setType] = useState(community.type ?? "");
+
   const [image, setImage] = useState(community.image ?? "");
 
   const [description, setDescription] = useState(
@@ -83,6 +85,7 @@ export default function EditCommunityForm({
           },
           body: JSON.stringify({
             name,
+            type,
             image,
             description,
             discord,
@@ -139,6 +142,32 @@ export default function EditCommunityForm({
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
+            className="
+              w-full
+              bg-white/5
+              border
+              border-white/10
+              rounded-xl
+              px-4
+              py-3
+              outline-none
+              focus:border-purple-500
+              transition
+            "
+          />
+        </div>
+
+        {/* COMMUNITY TYPE */}
+
+        <div>
+          <label className="block text-sm text-gray-400 mb-2">
+            Community Type
+          </label>
+
+          <input
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+            placeholder="Clan, Community, Support..."
             className="
               w-full
               bg-white/5

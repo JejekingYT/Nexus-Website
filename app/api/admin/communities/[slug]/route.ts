@@ -124,6 +124,8 @@ export async function POST(
       data: {
         name: body.name,
 
+        type: body.type,
+
         // Added: save the community picture.
         image: body.image ?? oldCommunity.image,
 

@@ -35,11 +35,15 @@ export async function createCommunityReview(
     throw new Error("You must be logged in to leave a review.");
   }
 
-  const discordId = session.user.id;
+  const userId = Number(session.user.id);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+      throw new Error("Invalid user session.");
+    }
 
   const user = await prisma.user.findUnique({
     where: {
-      discordId,
+      id: userId,
     },
   });
 
